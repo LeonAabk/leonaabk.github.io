@@ -206,7 +206,7 @@ export const privateProjects: Project[] = [
     detailedDescription:
       'Samleside for de daglige nettspillene mange ungdommer spiller. Hvert spill åpnes på sin egen side, og hakene for «gjort i dag» nullstilles ved midnatt. Ingen innlogging – alt lagres i nettleseren.',
     features: [
-      'Lenker til Krillion, Russillion, Wordle, Connections, Contexto og Worldle',
+      '13 spill: Krillion, Russillion, Wordle, Kommundle, Framed og flere',
       'Haker for gjort i dag som nullstilles ved midnatt',
       'Skjul spill du ikke spiller',
     ],
