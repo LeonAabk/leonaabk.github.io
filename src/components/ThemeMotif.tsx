@@ -94,5 +94,17 @@ export function ThemeMotif({ motif }: { motif: Motif }) {
           <rect x="122" y="26" width="20" height="28" rx="4" />
         </svg>
       );
+    case 'checks':
+      return (
+        <svg {...common} strokeWidth={1.5}>
+          {[12, 34, 56].map((y, i) => (
+            <g key={i}>
+              <circle cx="120" cy={y + 6} r="7" />
+              {i < 2 && <path d={`M116.5 ${y + 6} l2.5 2.5 l5 -5`} />}
+              <path d={`M136 ${y + 6} H${i === 1 ? 176 : 192}`} strokeDasharray={i < 2 ? undefined : '1 5'} />
+            </g>
+          ))}
+        </svg>
+      );
   }
 }

@@ -6,9 +6,10 @@ export type IconName =
   | 'calculator'
   | 'book-open'
   | 'train'
-  | 'briefcase';
+  | 'briefcase'
+  | 'list-checks';
 
-export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc';
+export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks';
 
 /** Prosjektets egen fargetone: accent i lys modus, accentDark i mørk modus. */
 export interface ProjectTheme {
@@ -190,6 +191,26 @@ export const privateProjects: Project[] = [
       'Tilpasset både mobil og PC',
     ],
     url: '/RailSync/',
+    isActive: true,
+  },
+  {
+    id: 'dagens',
+    theme: { accent: '#b45309', accentDark: '#f59e4b', motif: 'checks' },
+    title: 'Dagens',
+    iconName: 'list-checks',
+    section: 'private',
+    category: 'Hverdag & Fritid',
+    tagline: 'Alle dagens nettspill samlet på ett sted',
+    description:
+      'Krillion, Russillion, Wordle og flere daglige spill i én liste. Huk av det du har spilt i dag.',
+    detailedDescription:
+      'Samleside for de daglige nettspillene mange ungdommer spiller. Hvert spill åpnes på sin egen side, og hakene for «gjort i dag» nullstilles ved midnatt. Ingen innlogging – alt lagres i nettleseren.',
+    features: [
+      'Lenker til Krillion, Russillion, Wordle, Connections, Contexto og Worldle',
+      'Haker for gjort i dag som nullstilles ved midnatt',
+      'Skjul spill du ikke spiller',
+    ],
+    url: '/Dagens/',
     isActive: true,
   },
   {

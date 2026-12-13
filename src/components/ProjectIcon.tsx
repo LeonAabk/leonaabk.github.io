@@ -7,6 +7,7 @@ import {
   BookOpen,
   TrainFront,
   Briefcase,
+  ListChecks,
 } from 'lucide-react';
 import { IconName } from '../data/projects';
 
@@ -35,5 +36,7 @@ export function ProjectIcon({ name, size = 20 }: ProjectIconProps) {
       return <TrainFront size={size} strokeWidth={strokeWidth} />;
     case 'briefcase':
       return <Briefcase size={size} strokeWidth={strokeWidth} />;
+    case 'list-checks':
+      return <ListChecks size={size} strokeWidth={strokeWidth} />;
   }
 }
