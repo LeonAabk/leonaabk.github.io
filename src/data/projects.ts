@@ -7,9 +7,10 @@ export type IconName =
   | 'book-open'
   | 'train'
   | 'briefcase'
-  | 'list-checks';
+  | 'list-checks'
+  | 'receipt';
 
-export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks';
+export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks' | 'invoice';
 
 /** Prosjektets egen fargetone: accent i lys modus, accentDark i mørk modus. */
 export interface ProjectTheme {
@@ -131,6 +132,27 @@ export const privateProjects: Project[] = [
       'Utskriftsvennlig oppsett på én A4-side',
     ],
     url: '/reiseregning/',
+    isActive: true,
+  },
+  {
+    id: 'fakturalager',
+    theme: { accent: '#0f766e', accentDark: '#4fb3a8', motif: 'invoice' },
+    title: 'Fakturalager',
+    iconName: 'receipt',
+    section: 'private',
+    category: 'Verktøy',
+    tagline: 'Lag en ryddig faktura for småjobber og last den ned som PDF',
+    description:
+      'Gratis faktura for plenklipping, snømåking, barnevakt og små enkeltpersonforetak. Ferdig PDF i A4 på et par minutter.',
+    detailedDescription:
+      'Fyll ut deg selv, kunden og hva du har gjort, og se fakturaen bli til mens du skriver. Summen regnes ut automatisk, og kontonummeret sjekkes. Ingen innlogging, og ingenting sendes noe sted – alt lagres bare i nettleseren.',
+    features: [
+      'Forhåndsvisning som oppdateres mens du skriver',
+      'Ekte PDF-nedlasting i A4',
+      'Org.nr. og MVA for enkeltpersonforetak',
+      'Hjelpeside om faktura og skatt for småjobber',
+    ],
+    url: '/Fakturalager/',
     isActive: true,
   },
   {

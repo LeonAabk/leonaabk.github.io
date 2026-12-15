@@ -106,5 +106,20 @@ export function ThemeMotif({ motif }: { motif: Motif }) {
           ))}
         </svg>
       );
+    case 'invoice':
+      return (
+        <svg {...common} strokeWidth={1.4}>
+          <path d="M112 4 H180 V76 H112 Z" />
+          <path d="M120 16 H144" strokeWidth={2.2} />
+          {[30, 40, 50].map(y => (
+            <g key={y}>
+              <path d={`M120 ${y} H150`} />
+              <path d={`M160 ${y} H172`} />
+            </g>
+          ))}
+          <path d="M150 62 H172" />
+          <path d="M150 68 H172" strokeWidth={2.2} />
+        </svg>
+      );
   }
 }
