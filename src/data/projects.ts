@@ -8,9 +8,10 @@ export type IconName =
   | 'train'
   | 'briefcase'
   | 'list-checks'
-  | 'receipt';
+  | 'receipt'
+  | 'map-pin';
 
-export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks' | 'invoice';
+export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks' | 'invoice' | 'circles';
 
 /** Prosjektets egen fargetone: accent i lys modus, accentDark i mørk modus. */
 export interface ProjectTheme {
@@ -233,6 +234,27 @@ export const privateProjects: Project[] = [
       'Skjul spill du ikke spiller',
     ],
     url: '/Dagens/',
+    isActive: true,
+  },
+  {
+    id: 'reisesirkel',
+    theme: { accent: '#0369a1', accentDark: '#7dd3fc', motif: 'circles' },
+    title: 'Reisesirkel',
+    iconName: 'map-pin',
+    section: 'private',
+    category: 'Hverdag & Fritid',
+    tagline: 'Buss og tog i Hamar-området, rett på kartet',
+    description:
+      'Dra en sirkel der du er og en der du skal, og se de neste buss- og togavgangene mellom dem.',
+    detailedDescription:
+      'Kollektivkart for Hamar, Stange, Løten og Ringsaker. I stedet for å søke opp holdeplasser drar du to sirkler på kartet og gjør dem større eller mindre. Avgangene hentes fra Entur og viser forsinkelser og innstillinger. Ingen innlogging – lagrede reiser blir i nettleseren.',
+    features: [
+      'To sirkler for fra og til, som du drar og endrer størrelse på',
+      'Neste avganger med forsinkelser fra Entur',
+      'Lagre reiser du tar ofte, og bytt med ett trykk',
+      'Liste som dras opp med tommelen på mobil',
+    ],
+    url: '/Reisesirkel/',
     isActive: true,
   },
   {

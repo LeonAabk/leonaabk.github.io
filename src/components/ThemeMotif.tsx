@@ -106,6 +106,16 @@ export function ThemeMotif({ motif }: { motif: Motif }) {
           ))}
         </svg>
       );
+    case 'circles':
+      return (
+        <svg {...common} strokeWidth={1.5}>
+          <circle cx="122" cy="52" r="20" />
+          <circle cx="122" cy="52" r="3" />
+          <circle cx="178" cy="22" r="15" />
+          <circle cx="178" cy="22" r="3" />
+          <path d="M138 42 C 150 36, 156 32, 165 28" strokeDasharray="2 5" />
+        </svg>
+      );
     case 'invoice':
       return (
         <svg {...common} strokeWidth={1.4}>

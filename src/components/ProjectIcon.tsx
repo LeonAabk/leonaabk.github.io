@@ -9,6 +9,7 @@ import {
   Briefcase,
   ListChecks,
   Receipt,
+  MapPin,
 } from 'lucide-react';
 import { IconName } from '../data/projects';
 
@@ -39,6 +40,8 @@ export function ProjectIcon({ name, size = 20 }: ProjectIconProps) {
       return <Briefcase size={size} strokeWidth={strokeWidth} />;
     case 'list-checks':
       return <ListChecks size={size} strokeWidth={strokeWidth} />;
+    case 'map-pin':
+      return <MapPin size={size} strokeWidth={strokeWidth} />;
     case 'receipt':
       return <Receipt size={size} strokeWidth={strokeWidth} />;
   }
