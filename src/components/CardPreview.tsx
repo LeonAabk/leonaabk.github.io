@@ -134,10 +134,23 @@ function Reisesirkel() {
   );
 }
 
-function Koble() {
+function LinkSwitcher() {
   return (
-    <div className="pv pv-koble">
-      {['Lufte hund', 'Måke snø', 'Passe barn'].map((jobb) => <span key={jobb}>{jobb}</span>)}
+    <div className="pv pv-lenke">
+      <span className="pv-lenke-fast">
+        <b>Meny</b>
+        <code>r.html?id=meny</code>
+      </span>
+      <span className="pv-lenke-linjer">
+        <svg viewBox="0 0 60 100" preserveAspectRatio="none" focusable="false" fill="none" strokeWidth="2">
+          <path d="M0 50C36 50 24 79 60 79" stroke="#c3c8ce" strokeDasharray="4 4" vectorEffect="non-scaling-stroke" />
+          <path d="M0 50C36 50 24 21 60 21" stroke="#8f5300" vectorEffect="non-scaling-stroke" />
+        </svg>
+      </span>
+      <span className="pv-lenke-mal">
+        <span>Høstmeny</span>
+        <span>Vintermeny</span>
+      </span>
     </div>
   );
 }
@@ -150,7 +163,7 @@ const previews: Record<string, () => ReactNode> = {
   railsync: RailSync,
   dagens: Dagens,
   reisesirkel: Reisesirkel,
-  koble: Koble,
+  linkswitcher: LinkSwitcher,
 };
 
 export function CardPreview({ id }: { id: string }) {

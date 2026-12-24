@@ -19,7 +19,14 @@ export function ProjectCard({ project }: { project: Project }) {
 
   // Prosjekter på pause har ingen side å åpne, så kortet er ikke en lenke.
   return project.isActive ? (
-    <a href={project.url} className="card themed" style={themeStyle(project)}>{content}</a>
+    <a
+      href={project.url}
+      className="card themed"
+      style={themeStyle(project)}
+      {...(project.url.startsWith('https://') && { target: '_blank', rel: 'noopener noreferrer' })}
+    >
+      {content}
+    </a>
   ) : (
     <div className="card themed card-inactive" style={themeStyle(project)}>{content}</div>
   );
