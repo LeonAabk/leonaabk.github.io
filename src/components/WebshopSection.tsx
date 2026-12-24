@@ -56,7 +56,7 @@ export function WebshopSection({ onOpenDetails }: WebshopSectionProps) {
             </li>
             <li>
               <Check size={15} strokeWidth={2.2} className="webshop-check" />
-              <span>Alle priser er inkl. mva. · Fri frakt med Posten over 500 kr</span>
+              <span>Fri frakt med Posten fra 500 kr</span>
             </li>
           </ul>
 
