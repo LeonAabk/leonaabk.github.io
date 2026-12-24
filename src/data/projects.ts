@@ -11,13 +11,14 @@ export type IconName =
   | 'receipt'
   | 'map-pin';
 
-export type Motif = 'rails' | 'grid' | 'route' | 'spice' | 'network' | 'menu' | 'redirect' | 'nfc' | 'checks' | 'invoice' | 'circles';
+/** Mønster øverst på bedriftskortene. Prosjektkortene bruker CardPreview. */
+export type Motif = 'menu' | 'redirect' | 'nfc';
 
 /** Prosjektets egen fargetone: accent i lys modus, accentDark i mørk modus. */
 export interface ProjectTheme {
   accent: string;
   accentDark: string;
-  motif: Motif;
+  motif?: Motif;
 }
 
 export type PrivateCategory = 'Verktøy' | 'Skole & Utdanning' | 'Hverdag & Fritid';
@@ -117,14 +118,14 @@ export const businessProjects: Project[] = [
 export const privateProjects: Project[] = [
   {
     id: 'reiseregning',
-    theme: { accent: '#be123c', accentDark: '#fda4af', motif: 'route' },
+    theme: { accent: '#be123c', accentDark: '#fda4af' },
     title: 'Reiseregning',
     iconName: 'plane',
     section: 'private',
     category: 'Verktøy',
     tagline: 'Beregning av reiseregninger etter statens satser',
     description:
-      'Fyll ut og beregn kjøregodtgjørelse, diett og utlegg raskt med utskriftsklar A4-rapport.',
+      'Regn ut kjøring, diett og utlegg, og få en ferdig rapport i A4.',
     detailedDescription:
       'Praktisk verktøy som forenkler utfylling av reiseregninger med oppdaterte satser for kilometergodtgjørelse, diett og enkeltutlegg, ferdig oppsatt for eksport og utskrift.',
     features: [
@@ -133,18 +134,19 @@ export const privateProjects: Project[] = [
       'Utskriftsvennlig oppsett på én A4-side',
     ],
     url: '/reiseregning/',
+    ctaLabel: 'Start en reiseregning',
     isActive: true,
   },
   {
     id: 'fakturalager',
-    theme: { accent: '#0f766e', accentDark: '#4fb3a8', motif: 'invoice' },
+    theme: { accent: '#0f766e', accentDark: '#5eead4' },
     title: 'Fakturalager',
     iconName: 'receipt',
     section: 'private',
     category: 'Verktøy',
     tagline: 'Lag en ryddig faktura for småjobber og last den ned som PDF',
     description:
-      'Gratis faktura for plenklipping, snømåking, barnevakt og små enkeltpersonforetak. Ferdig PDF i A4 på et par minutter.',
+      'Faktura for plenklipping, barnevakt og andre småjobber, ferdig som PDF.',
     detailedDescription:
       'Fyll ut deg selv, kunden og hva du har gjort, og se fakturaen bli til mens du skriver. Summen regnes ut automatisk, og kontonummeret sjekkes. Ingen innlogging, og ingenting sendes noe sted – alt lagres bare i nettleseren.',
     features: [
@@ -154,18 +156,19 @@ export const privateProjects: Project[] = [
       'Hjelpeside om faktura og skatt for småjobber',
     ],
     url: '/Fakturalager/',
+    ctaLabel: 'Lag en faktura',
     isActive: true,
   },
   {
     id: 'skolekalkulator',
-    theme: { accent: '#2563eb', accentDark: '#93c5fd', motif: 'grid' },
+    theme: { accent: '#2438d6', accentDark: '#a5b4fc' },
     title: 'Skolekalkulator',
     iconName: 'calculator',
     section: 'private',
     category: 'Skole & Utdanning',
     tagline: 'Oversiktlig kalkulator for skole og hverdagsmatte',
     description:
-      'Verktøy for raske utregninger, formler og beregninger tilpasset skolearbeid.',
+      '112 kalkulatorer som viser utregningen steg for steg.',
     detailedDescription:
       'Utviklet for elever som trenger raske og oversiktlige beregninger i nettleseren, med formelstøtte, regnehistorikk og tastaturnavigasjon uten forstyrrende elementer.',
     features: [
@@ -174,18 +177,19 @@ export const privateProjects: Project[] = [
       'Rask bruk med tastatur',
     ],
     url: '/KomplettKalk/',
+    ctaLabel: 'Regn ut noe',
     isActive: true,
   },
   {
     id: 'oppskriftslista',
-    theme: { accent: '#c2410c', accentDark: '#fdba74', motif: 'spice' },
+    theme: { accent: '#b45309', accentDark: '#fcd34d' },
     title: 'Oppskriftslista',
     iconName: 'book-open',
     section: 'private',
     category: 'Hverdag & Fritid',
     tagline: 'Digital samling av egne matoppskrifter',
     description:
-      'Samle, kategoriser og søk i egne oppskrifter på ett sted – helt uten reklame.',
+      'Samle dine egne oppskrifter og søk i dem.',
     detailedDescription:
       'En ryddig digital kokebok laget for å ha favorittoppskrifter lett tilgjengelig på mobilen eller PC-en under matlaging, med ingrediensoversikt og porsjonsjustering.',
     features: [
@@ -194,18 +198,19 @@ export const privateProjects: Project[] = [
       'Enkel kategorisering og raskt søk',
     ],
     url: '/OppskriftsLista/',
+    ctaLabel: 'Åpne oppskriftene',
     isActive: true,
   },
   {
     id: 'railsync',
-    theme: { accent: '#0f766e', accentDark: '#5eead4', motif: 'rails' },
+    theme: { accent: '#0f766e', accentDark: '#5eead4' },
     title: 'RailSync',
     iconName: 'train',
     section: 'private',
     category: 'Hverdag & Fritid',
     tagline: 'Togoversikt, reiseplanlegging og ruter',
     description:
-      'Webapplikasjon for oversikt over togruter, etapper og reiseplanlegging.',
+      'Planlegg interrail sammen: rute, togtider, budsjett og pakkeliste.',
     detailedDescription:
       'Et eget prosjekt for å samle reiseetapper, togforbindelser og ruteoversikt i et oversiktlig grensesnitt.',
     features: [
@@ -214,18 +219,19 @@ export const privateProjects: Project[] = [
       'Tilpasset både mobil og PC',
     ],
     url: '/RailSync/',
+    ctaLabel: 'Planlegg en tur',
     isActive: true,
   },
   {
     id: 'dagens',
-    theme: { accent: '#b45309', accentDark: '#f59e4b', motif: 'checks' },
+    theme: { accent: '#b4430d', accentDark: '#fdba74' },
     title: 'Dagens',
     iconName: 'list-checks',
     section: 'private',
     category: 'Hverdag & Fritid',
     tagline: 'Alle dagens nettspill samlet på ett sted',
     description:
-      'Krillion, Russillion, Wordle og flere daglige spill i én liste. Huk av det du har spilt i dag.',
+      'Krillion, Wordle og 15 andre daglige spill i én liste.',
     detailedDescription:
       'Samleside for de daglige nettspillene mange ungdommer spiller. Hvert spill åpnes på sin egen side, og hakene for «gjort i dag» nullstilles ved midnatt. Ingen innlogging – alt lagres i nettleseren.',
     features: [
@@ -234,18 +240,19 @@ export const privateProjects: Project[] = [
       'Skjul spill du ikke spiller',
     ],
     url: '/Dagens/',
+    ctaLabel: 'Se dagens spill',
     isActive: true,
   },
   {
     id: 'reisesirkel',
-    theme: { accent: '#0369a1', accentDark: '#7dd3fc', motif: 'circles' },
+    theme: { accent: '#1d4ed8', accentDark: '#93c5fd' },
     title: 'Reisesirkel',
     iconName: 'map-pin',
     section: 'private',
     category: 'Hverdag & Fritid',
     tagline: 'Buss og tog i Hamar-området, rett på kartet',
     description:
-      'Dra en sirkel der du er og en der du skal, og se de neste buss- og togavgangene mellom dem.',
+      'Se når du må gå for å rekke bussen eller toget i Hamar-området.',
     detailedDescription:
       'Kollektivkart for Hamar, Stange, Løten og Ringsaker. I stedet for å søke opp holdeplasser drar du to sirkler på kartet og gjør dem større eller mindre. Avgangene hentes fra Entur og viser forsinkelser og innstillinger. Ingen innlogging – lagrede reiser blir i nettleseren.',
     features: [
@@ -255,18 +262,19 @@ export const privateProjects: Project[] = [
       'Liste som dras opp med tommelen på mobil',
     ],
     url: '/Reisesirkel/',
+    ctaLabel: 'Åpne kartet',
     isActive: true,
   },
   {
     id: 'koble',
-    theme: { accent: '#6d28d9', accentDark: '#c4b5fd', motif: 'network' },
+    theme: { accent: '#6d28d9', accentDark: '#c4b5fd' },
     title: 'Koble',
     iconName: 'briefcase',
     section: 'private',
     category: 'Hverdag & Fritid',
     tagline: 'Plattform for å koble ungdom med småjobber',
     description:
-      'Konsept og nettside for å gjøre det enklere for ungdom å finne deltids- og småjobber lokalt.',
+      'Småjobber for ungdom i nærheten.',
     detailedDescription:
       'Møteplass laget for å senke terskelen mellom ungdom som ønsker arbeidserfaring og lokale oppdragsgivere. Prosjektet er satt på pause og er ikke aktivt for øyeblikket.',
     features: [

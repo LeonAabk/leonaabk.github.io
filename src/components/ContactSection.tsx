@@ -43,9 +43,14 @@ export function ContactSection() {
           <p className="panel-body-text">
             Enten du lurer på noe før en bestilling i nettbutikken, ønsker å høre mer om kommende bedriftsløsninger eller bare vil slå av en prat om et prosjekt, svarer jeg raskt på både e-post og telefon.
           </p>
-          <p className="contact-signature">
-            Leon Aabak · Aabak Studio
+          <h3 className="panel-heading contact-wish-heading">Hva mangler du?</h3>
+          <p className="panel-body-text">
+            Si fra om et verktøy du savner, eller noe som ikke virker som det skal.
           </p>
+          <div className="contact-wish-links">
+            <a href={`mailto:${email}?subject=${encodeURIComponent('Forslag til nytt verktøy')}`}>Foreslå et verktøy</a>
+            <a href={`mailto:${email}?subject=${encodeURIComponent('Noe virker ikke på siden')}`}>Meld en feil</a>
+          </div>
         </div>
 
         <div className="contact-methods-col">

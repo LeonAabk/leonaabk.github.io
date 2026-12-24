@@ -117,7 +117,7 @@ export function WebshopSection({ onOpenDetails }: WebshopSectionProps) {
           <div key={project.id} className="companion-card themed" style={themeStyle(project)}>
             <div>
               <div className="card-theme-band">
-              <ThemeMotif motif={project.theme.motif} />
+              {project.theme.motif && <ThemeMotif motif={project.theme.motif} />}
               <div className="companion-top-row">
                 <div className="project-icon-box" aria-hidden="true">
                   <ProjectIcon name={project.iconName} size={18} />

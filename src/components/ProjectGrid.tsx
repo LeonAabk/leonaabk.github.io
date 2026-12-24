@@ -5,10 +5,9 @@ import { Search, X } from 'lucide-react';
 
 interface ProjectGridProps {
   projects: Project[];
-  onOpenDetails: (project: Project) => void;
 }
 
-export function ProjectGrid({ projects, onOpenDetails }: ProjectGridProps) {
+export function ProjectGrid({ projects }: ProjectGridProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<CategoryFilter>('Alle');
 
@@ -34,7 +33,8 @@ export function ProjectGrid({ projects, onOpenDetails }: ProjectGridProps) {
         project.title.toLowerCase().includes(query) ||
         project.description.toLowerCase().includes(query) ||
         project.tagline.toLowerCase().includes(query) ||
-        project.category.toLowerCase().includes(query);
+        project.category.toLowerCase().includes(query) ||
+        project.features.some((feature) => feature.toLowerCase().includes(query));
 
       return matchesCategory && matchesSearch;
     });
@@ -78,7 +78,7 @@ export function ProjectGrid({ projects, onOpenDetails }: ProjectGridProps) {
             placeholder="Søk i prosjekter..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Søk i private prosjekter"
+            aria-label="Søk i prosjekter"
           />
           {searchQuery && (
             <button
@@ -94,14 +94,12 @@ export function ProjectGrid({ projects, onOpenDetails }: ProjectGridProps) {
         </div>
       </div>
 
-      <div className="grid" role="list" aria-label="Prosjekter">
+      <div className="grid" role={filteredProjects.length > 0 ? 'list' : undefined} aria-label="Prosjekter">
         {filteredProjects.length > 0 ? (
           filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              onOpenDetails={onOpenDetails}
-            />
+            <div key={project.id} role="listitem" className="grid-item">
+              <ProjectCard project={project} />
+            </div>
           ))
         ) : (
           <div className="empty-state">

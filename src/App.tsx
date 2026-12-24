@@ -18,10 +18,7 @@ export default function App() {
 
       <main className="container">
         <Header />
-        <ProjectGrid
-          projects={privateProjects}
-          onOpenDetails={(project) => setModalProject(project)}
-        />
+        <ProjectGrid projects={privateProjects} />
         <WebshopSection onOpenDetails={(project) => setModalProject(project)} />
         <ContactSection />
         <VippsSection />

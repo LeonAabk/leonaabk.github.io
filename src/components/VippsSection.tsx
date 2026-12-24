@@ -3,12 +3,10 @@ import { Copy, Check, ExternalLink, QrCode } from 'lucide-react';
 
 export function VippsSection() {
   const [copied, setCopied] = useState(false);
-  const [selectedPreset, setSelectedPreset] = useState<string>('100 kr');
   const [showQrZoom, setShowQrZoom] = useState(false);
 
   const vippsNumber = '9834BU';
   const vippsPaymentUrl = 'https://qr.vipps.no/box/fe53df96-3a3c-47e3-aa57-6ccfa96a2d96/pay-in';
-  const presets = ['50 kr', '100 kr', '200 kr', 'Valgfritt'];
 
   const handleCopyNumber = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -40,26 +38,8 @@ export function VippsSection() {
         <div className="vipps-content-col">
           <h3 className="panel-heading">Bidra til nye verktøy og oppdateringer</h3>
           <p className="panel-body-text">
-            De private verktøyene på denne siden er åpne, gratis og uten reklame. Hvis du har hatt nytte av et verktøy og ønsker å støtte videre arbeid, kan du sende et valgfritt beløp på Vipps.
+            De private verktøyene på denne siden er åpne, gratis og uten reklame. Hvis du har hatt nytte av et verktøy og ønsker å støtte videre arbeid, kan du sende et bidrag med Vipps. Du velger beløpet selv i appen.
           </p>
-
-          <div className="vipps-presets-block">
-            <span className="vipps-small-label">Forslag til beløp</span>
-            <div className="vipps-presets-group" role="radiogroup" aria-label="Velg støttebeløp">
-              {presets.map((preset) => (
-                <button
-                  key={preset}
-                  type="button"
-                  role="radio"
-                  aria-checked={selectedPreset === preset}
-                  className={`vipps-preset-btn ${selectedPreset === preset ? 'selected' : ''}`}
-                  onClick={() => setSelectedPreset(preset)}
-                >
-                  {preset}
-                </button>
-              ))}
-            </div>
-          </div>
 
           <div className="vipps-actions-row">
             <a
