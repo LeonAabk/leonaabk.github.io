@@ -22,7 +22,7 @@ function Fakturalager() {
     <div className="pv pv-faktura">
       <div className="pv-faktura-ark">
         <div className="pv-row pv-faktura-topp"><b>Faktura</b><span>Nr. 1</span></div>
-        <div className="pv-row pv-faktura-linje"><span>Plenklipping, 2 ganger</span><span>500,00 kr</span></div>
+        <div className="pv-row pv-faktura-linje"><span>Plenklipping × 2</span><span>500,00 kr</span></div>
         <div className="pv-row pv-faktura-sum"><span>Å betale</span><span>500,00 kr</span></div>
       </div>
     </div>
@@ -49,7 +49,7 @@ function Skolekalkulator() {
 function Oppskriftslista() {
   const oppskrifter = [
     ['Norske pannekaker', '30 min', '#fde047'],
-    ['Kyllingpasta med spinat', '25 min', '#fdba74'],
+    ['Kyllingpasta', '25 min', '#fdba74'],
     ['Falafelbolle', '35 min', '#86efac'],
   ];
   return (

@@ -2352,6 +2352,7 @@ canvas {
   height: 100%;
 }
 .pv-row {
+  white-space: nowrap;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -2430,6 +2431,7 @@ canvas {
   color: #b45309;
 }
 .pv-oppskrift-rad {
+  white-space: nowrap;
   display: grid;
   grid-template-columns: 26px 1fr auto;
   align-items: center;
