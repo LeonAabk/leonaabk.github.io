@@ -450,17 +450,7 @@ canvas {
   margin-top: 0.2rem;
 }
 
-.section-meta-label {
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: var(--text-muted);
-  border: 1px solid var(--border-color);
-  background: var(--bg-surface);
-  padding: 0.25rem 0.6rem;
-  border-radius: 6px;
-}
-
-/* Status Pills */
+/* Merkelapp: brukes bare når den sier noe kunden må vite, f.eks. «Kommer senere» */
 .status-pill {
   display: inline-flex;
   align-items: center;
@@ -469,33 +459,10 @@ canvas {
   font-weight: 600;
   padding: 0.22rem 0.6rem;
   border-radius: 6px;
-  border: 1px solid var(--border-color);
-  line-height: 1.3;
-}
-
-.status-pill-available {
-  background: var(--status-green-bg);
-  border-color: var(--status-green-border);
-  color: var(--status-green-text);
-}
-
-.status-pill-upcoming {
+  border: 1px solid var(--status-amber-border);
   background: var(--status-amber-bg);
-  border-color: var(--status-amber-border);
   color: var(--status-amber-text);
-}
-
-.status-pill-neutral {
-  background: var(--bg-subtle);
-  border-color: var(--border-color);
-  color: var(--text-secondary);
-}
-
-.status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--status-green-dot);
+  line-height: 1.3;
 }
 
 /* Section 01: Featured Webshop Showcase */
@@ -532,15 +499,8 @@ canvas {
   }
 }
 
-.webshop-status-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-bottom: 1rem;
-}
-
 .webshop-ub-note {
+  margin-bottom: 0.5rem;
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-muted);

@@ -23,19 +23,12 @@ export function WebshopSection({ onOpenDetails }: WebshopSectionProps) {
             </p>
           </div>
         </div>
-        <span className="section-meta-label">Aabakstudio UB · Org.nr: 938 823 014</span>
       </div>
 
       {/* Featured Webshop Showcase */}
       <div className="webshop-showcase">
         <div className="webshop-showcase-content">
-          <div className="webshop-status-row">
-            <span className="status-pill status-pill-available">
-              <span className="status-dot" aria-hidden="true" />
-              <span>På lager · Bestill direkte</span>
-            </span>
-            <span className="webshop-ub-note">Ungdomsbedrift (UB)</span>
-          </div>
+          <p className="webshop-ub-note">Ungdomsbedrift (UB)</p>
 
           <h3 className="webshop-title">
             NFC Review — Google-anmeldelseskort
@@ -125,15 +118,7 @@ export function WebshopSection({ onOpenDetails }: WebshopSectionProps) {
 
                 <div className="companion-badges">
                   {project.statusBadge && (
-                    <span
-                      className={`status-pill ${
-                        project.statusTone === 'upcoming'
-                          ? 'status-pill-upcoming'
-                          : 'status-pill-neutral'
-                      }`}
-                    >
-                      {project.statusBadge}
-                    </span>
+                    <span className="status-pill">{project.statusBadge}</span>
                   )}
                   <button
                     type="button"

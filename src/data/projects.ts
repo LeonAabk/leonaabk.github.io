@@ -37,7 +37,6 @@ export interface Project {
   ctaLabel?: string;
   isActive: boolean;
   statusBadge?: string;
-  statusTone?: 'available' | 'upcoming' | 'neutral' | 'inactive';
   theme: ProjectTheme;
 }
 
@@ -64,8 +63,6 @@ export const businessProjects: Project[] = [
     url: '/NfcReview/',
     ctaLabel: 'Åpne nettbutikken',
     isActive: true,
-    statusBadge: 'Tilgjengelig nå · Aabakstudio UB',
-    statusTone: 'available',
   },
   {
     id: 'smaksync',
@@ -87,8 +84,7 @@ export const businessProjects: Project[] = [
     url: '/SmakSync/',
     ctaLabel: 'Se live-demo',
     isActive: true,
-    statusBadge: 'Kommer senere · Demo åpen',
-    statusTone: 'upcoming',
+    statusBadge: 'Kommer senere',
   },
   {
     id: 'review-redirect',
@@ -110,8 +106,6 @@ export const businessProjects: Project[] = [
     url: '/ReviewRedirect/',
     ctaLabel: 'Åpne tjeneste',
     isActive: true,
-    statusBadge: 'Aktiv tjeneste',
-    statusTone: 'neutral',
   },
 ];
 
